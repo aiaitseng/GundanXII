@@ -1,0 +1,758 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MS ARCHIVE — 全世代機動戰士精密檔案館與戰術模擬中心</title>
+    <meta
+      name="description"
+      content="純 HTML + CSS + JavaScript 建構的全世代機動戰士技術檔案館：收錄 22 具跨紀元機體圖鑑、1:1 尺寸比例對比、雙機雷達熱力圖、即時實戰模擬演練場、三人出擊編隊系統與格納庫彈射動畫。"
+    />
+    <meta property="og:title" content="MS ARCHIVE — 全世代機動戰士精密檔案館與戰術模擬中心" />
+    <meta
+      property="og:description"
+      content="跨世代機動戰士工程檔案、即時雙機對戰模擬器、武裝射界雷達與三人小隊出擊編制系統。"
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600;700&family=Public+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <!-- Subtle Technical Blueprint Backdrop -->
+    <div class="blueprint-backdrop" aria-hidden="true">
+      <svg class="backdrop-svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <radialGradient id="coreAtmosphere" cx="50%" cy="38%" r="48%">
+            <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.14" />
+            <stop offset="55%" stop-color="#1d4ed8" stop-opacity="0.05" />
+            <stop offset="100%" stop-color="#070d19" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+        <rect width="1440" height="900" fill="url(#coreAtmosphere)" />
+        <circle cx="720" cy="400" r="340" fill="none" stroke="rgba(56, 189, 248, 0.08)" stroke-width="1" stroke-dasharray="10 8" />
+        <circle cx="720" cy="400" r="240" fill="none" stroke="rgba(96, 165, 250, 0.1)" stroke-width="1" />
+        <line x1="60" y1="400" x2="1380" y2="400" stroke="rgba(56, 189, 248, 0.06)" stroke-width="1" stroke-dasharray="6 8" />
+        <line x1="720" y1="30" x2="720" y2="870" stroke="rgba(56, 189, 248, 0.06)" stroke-width="1" stroke-dasharray="6 8" />
+        <polyline points="40,90 40,40 90,40" fill="none" stroke="rgba(56, 189, 248, 0.18)" stroke-width="1.5" />
+        <polyline points="1350,40 1400,40 1400,90" fill="none" stroke="rgba(56, 189, 248, 0.18)" stroke-width="1.5" />
+        <polyline points="40,810 40,860 90,860" fill="none" stroke="rgba(56, 189, 248, 0.18)" stroke-width="1.5" />
+        <polyline points="1350,860 1400,860 1400,810" fill="none" stroke="rgba(56, 189, 248, 0.18)" stroke-width="1.5" />
+      </svg>
+    </div>
+
+    <a class="skip-link" href="#main-content">跳至主要內容</a>
+
+    <!-- Top Bar: Strict 3-Zone Contract -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#top" class="brand-wordmark">MS ARCHIVE</a>
+        <nav class="primary-nav" aria-label="主要導覽">
+          <a href="#archive" class="nav-link">機體圖鑑</a>
+          <a href="#comparator" class="nav-link">性能對比</a>
+          <a href="#simulator" class="nav-link">實戰模擬</a>
+          <a href="#squad" class="nav-link">出擊編隊</a>
+          <a href="#timeline" class="nav-link">宇宙世紀</a>
+        </nav>
+        <div class="header-action">
+          <a href="#maintenance" class="btn-primary">整備與出擊</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <!-- Hero Exhibition Split -->
+      <section id="top" class="hero-section">
+        <div class="container">
+          <div class="hero-grid">
+            <div class="hero-copy">
+              <p class="eyebrow-meta">
+                Mobile Suit Technical Monograph · U.C. · C.E. · A.D. · F.C. · A.C. · C.C. · P.D. · A.S.
+              </p>
+              <h1 class="hero-title">全世代機動戰士檔案館</h1>
+              <p class="hero-lead">
+                從一年戰爭的 RX-78-2 原型機出發，橫跨宇宙世紀新人類感應時代、C.E. 反中子干擾器與非凡攻擊自由、天人雙爐 GN 體系至鐵血厄祭戰骨架與水星魔女帕梅特連結。以精密工程藍圖、武裝射界雷達、即時雙機實戰演練場與三人出擊小隊編制系統，完整呈現 22 具跨世代機動戰士的機械架構。
+              </p>
+              <div class="hero-cta-row">
+                <a href="#archive" class="btn-primary btn-lg">探索 22 具機體圖鑑</a>
+                <a href="#simulator" class="btn-secondary-link">進入雙機實戰模擬場</a>
+              </div>
+            </div>
+
+            <figure class="hero-figure">
+              <div class="media-frame media-16x9 interactive-hangar" id="hero-hangar-frame">
+                <img
+                  src="/src/assets/images/hero_ms_hangar_1797326986146.jpg"
+                  alt="RX-78-2 原型機動戰士停放於軌道測試格納庫整備架中的實機側面視角"
+                  referrerpolicy="no-referrer"
+                  loading="eager"
+                />
+                <div class="media-fallback" hidden>
+                  <span class="fallback-code">RX-78-2</span>
+                  <span class="fallback-label">軌道測試格納庫實機檔案</span>
+                </div>
+                <div class="hangar-scan-beam" aria-hidden="true"></div>
+                <div class="hangar-hud-bar">
+                  <span id="hangar-hud-status">RX-78-2 · 待機整備完成 · 18.0 m / 阿姆羅·雷</span>
+                  <button type="button" id="hero-scan-btn" class="btn-hud">啟動裝甲掃描</button>
+                </div>
+              </div>
+              <figcaption class="figure-caption">
+                圖 01 · RX-78-2 原型機動戰士於軌道前哨格納庫進行出廠前結構與感應器檢視
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- 4-Column Operational Summary Strip -->
+          <div class="summary-strip" aria-label="檔案館收錄摘要">
+            <div class="summary-cell">
+              <span class="summary-label">收錄機體總數</span>
+              <span class="summary-value tabular">22 具跨紀元機體</span>
+            </div>
+            <div class="summary-cell">
+              <span class="summary-label">涵蓋世界觀體系</span>
+              <span class="summary-value tabular">8 大紀元 / 14 陣營</span>
+            </div>
+            <div class="summary-cell">
+              <span class="summary-label">核心模擬模組</span>
+              <span class="summary-value">實戰演練 · 雷達 · 1:1 比例</span>
+            </div>
+            <div class="summary-cell">
+              <span class="summary-label">本地紀錄儲存</span>
+              <span class="summary-value">編隊 · 收藏 · 整備調校</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 01: Mobile Suit Archive & 1:1 Scale Comparison -->
+      <section id="archive" class="section-block">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <p class="section-index">01. 機體檔案總覽</p>
+              <h2 class="section-title">機動戰士機械圖鑑</h2>
+            </div>
+            <p class="section-desc">
+              依紀元、動力技術或收藏狀態篩選機體，可在卡片直接切換武裝射界雷達、檢視技術藍圖或開啟完整履歷進行改裝調校。
+            </p>
+          </div>
+
+          <!-- Filter & Search Toolbar -->
+          <div class="archive-toolbar">
+            <div class="filter-tabs" role="tablist" aria-label="紀元與技術系統篩選">
+              <button type="button" class="filter-tab is-active" data-filter="all" role="tab" aria-selected="true">
+                全部機體 (22)
+              </button>
+              <button type="button" class="filter-tab" data-filter="uc" role="tab" aria-selected="false">
+                U.C. 宇宙世紀
+              </button>
+              <button type="button" class="filter-tab" data-filter="ce" role="tab" aria-selected="false">
+                C.E. 紀元 / SEED
+              </button>
+              <button type="button" class="filter-tab" data-filter="au" role="tab" aria-selected="false">
+                跨紀元名機
+              </button>
+              <button type="button" class="filter-tab" data-filter="psycho" role="tab" aria-selected="false">
+                感應 / 共振系統
+              </button>
+              <button type="button" class="filter-tab" data-filter="favorites" role="tab" aria-selected="false">
+                我的收藏 (<span id="fav-count-badge">0</span>)
+              </button>
+            </div>
+
+            <div class="toolbar-inputs">
+              <label class="search-field" for="suit-search">
+                <span class="sr-only">搜尋機體型號、名稱、駕駛員或武裝</span>
+                <input
+                  id="suit-search"
+                  type="search"
+                  placeholder="搜尋型號、機名、駕駛員、武裝或模型級別..."
+                  autocomplete="off"
+                />
+              </label>
+              <label class="select-field" for="suit-sort">
+                <span class="sr-only">排序方式</span>
+                <select id="suit-sort">
+                  <option value="era">依紀元與登場順序</option>
+                  <option value="output">依反應爐出力排序</option>
+                  <option value="twr">依推重比排序</option>
+                  <option value="height">依全高尺寸排序</option>
+                  <option value="cost">依出擊 Cost 排序</option>
+                </select>
+              </label>
+              <div class="view-mode-group" role="group" aria-label="圖鑑視覺呈現模式">
+                <button type="button" class="view-toggle-btn is-active" data-card-view="photo">實機 / 寫真</button>
+                <button type="button" class="view-toggle-btn" data-card-view="blueprint">工程藍圖</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="archive-status-row">
+            <p id="archive-count-text" class="archive-count-text tabular">目前顯示 22 具機動戰士檔案</p>
+          </div>
+
+          <!-- Cards Grid -->
+          <div id="suit-grid" class="suit-grid" aria-live="polite"></div>
+
+          <div id="empty-state" class="empty-state" hidden>
+            <p class="empty-title">找不到符合篩選條件的機動戰士</p>
+            <p class="empty-desc">請嘗試更改搜尋關鍵字、取消收藏篩選或重設全部篩選條件。</p>
+            <button type="button" id="reset-filters-btn" class="btn-primary">重設全部篩選</button>
+          </div>
+
+          <!-- 1:1 Scale Elevation Comparison -->
+          <article id="scale-comparator" class="scale-card" aria-labelledby="scale-card-title">
+            <div class="scale-card-header">
+              <div>
+                <p class="scale-card-kicker">1:1 SCALE ELEVATION COMPARISON</p>
+                <h3 id="scale-card-title" class="scale-card-title">機體尺寸 1:1 比例並排檢視</h3>
+                <p class="scale-card-desc">
+                  以統一公尺標尺（0–30 m 動態量程）與 1.75 m 人體基準並排繪製，直觀比對各世代機動戰士的真實高度與輪廓差異。
+                </p>
+              </div>
+              <div class="scale-controls">
+                <div class="scale-select-group">
+                  <label for="scale-select-a" class="selector-label selector-a">機體 A（藍線）</label>
+                  <select id="scale-select-a" class="compare-select"></select>
+                </div>
+                <button type="button" id="scale-swap-btn" class="btn-outline scale-swap-btn">對調機體</button>
+                <div class="scale-select-group">
+                  <label for="scale-select-b" class="selector-label selector-b">機體 B（紅線）</label>
+                  <select id="scale-select-b" class="compare-select"></select>
+                </div>
+              </div>
+            </div>
+
+            <div id="scale-stage" class="scale-stage" aria-live="polite"></div>
+            <div id="scale-metrics" class="scale-metrics"></div>
+
+            <div class="battle-entry-strip">
+              <div>
+                <strong class="battle-entry-title">直接將目前雙機送入實戰模擬演練場</strong>
+                <p class="battle-entry-desc">
+                  使用目前選擇的 <span id="scale-pair-preview">RX-78-2 vs MSN-04</span> 進行即時光束對射與格鬥推演。
+                </p>
+              </div>
+              <button type="button" id="send-to-sim-btn" class="btn-primary">載入目前雙機至實戰模擬</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Section 02: Dual-MS Performance Radar & Differential Heatmap -->
+      <section id="comparator" class="section-block section-alt">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <p class="section-index">02. 雙機性能工程對比</p>
+              <h2 class="section-title">五維雷達圖與性能熱力矩陣</h2>
+            </div>
+            <p class="section-desc">
+              任選兩具機體並獨立切換「標準模式 / 極限出力模式（NT-D、Trans-Am、HiMAT 等）」，即時重繪雷達曲線與推重比差異。
+            </p>
+          </div>
+
+          <div class="comparator-layout">
+            <!-- Left: Interactive Radar -->
+            <div class="radar-panel">
+              <div class="comparator-selectors">
+                <div class="selector-group">
+                  <div class="selector-head-row">
+                    <label for="select-unit-a" class="selector-label selector-a">對比機體 A</label>
+                    <button type="button" id="toggle-overdrive-a" class="mode-chip" aria-pressed="false">
+                      標準出力
+                    </button>
+                  </div>
+                  <select id="select-unit-a" class="compare-select"></select>
+                </div>
+                <div class="selector-group">
+                  <div class="selector-head-row">
+                    <label for="select-unit-b" class="selector-label selector-b">對比機體 B</label>
+                    <button type="button" id="toggle-overdrive-b" class="mode-chip" aria-pressed="false">
+                      標準出力
+                    </button>
+                  </div>
+                  <select id="select-unit-b" class="compare-select"></select>
+                </div>
+              </div>
+
+              <div class="canvas-wrap">
+                <canvas
+                  id="radar-canvas"
+                  width="460"
+                  height="420"
+                  aria-label="雙機五維性能雷達對比圖"
+                ></canvas>
+                <div id="radar-tooltip" class="radar-tooltip" hidden></div>
+              </div>
+
+              <div class="radar-legend">
+                <div class="legend-item">
+                  <span class="legend-swatch swatch-a" aria-hidden="true"></span>
+                  <span id="legend-name-a">RX-78-2</span>
+                </div>
+                <div class="legend-item">
+                  <span class="legend-swatch swatch-b" aria-hidden="true"></span>
+                  <span id="legend-name-b">MSN-04</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Detailed Specification Matrix -->
+            <div class="matrix-panel">
+              <h3 class="matrix-heading">核心工程規格矩陣</h3>
+              <table class="spec-table">
+                <thead>
+                  <tr>
+                    <th scope="col">性能指標</th>
+                    <th scope="col" id="th-unit-a">機體 A</th>
+                    <th scope="col" id="th-unit-b">機體 B</th>
+                    <th scope="col">工程差值 (A - B)</th>
+                  </tr>
+                </thead>
+                <tbody id="compare-table-body"></tbody>
+              </table>
+              <div id="compare-summary-note" class="compare-summary-note"></div>
+            </div>
+          </div>
+
+          <!-- Performance Differential Heatmap -->
+          <div class="heatmap-panel" aria-labelledby="heatmap-heading">
+            <div class="heatmap-header">
+              <div>
+                <p class="heatmap-kicker">PERFORMANCE DIFFERENTIAL HEATMAP</p>
+                <h3 id="heatmap-heading" class="heatmap-title">五維戰力優勢熱力分佈圖</h3>
+                <p id="heatmap-subtitle" class="heatmap-subtitle">
+                  以視覺化色階顯示機體 A 與機體 B 在五項作戰指標上的實際差值，滑鼠懸停任一列可連動高亮度雷達軸線。
+                </p>
+              </div>
+              <div class="heatmap-controls">
+                <div class="heatmap-mode-tabs" role="tablist" aria-label="熱力圖檢視模式">
+                  <button
+                    type="button"
+                    class="heatmap-mode-tab is-active"
+                    data-heatmap-mode="diff"
+                    role="tab"
+                    aria-selected="true"
+                  >
+                    優勢差值
+                  </button>
+                  <button
+                    type="button"
+                    class="heatmap-mode-tab"
+                    data-heatmap-mode="dual"
+                    role="tab"
+                    aria-selected="false"
+                  >
+                    雙機並列
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="heatmap-scale-bar" aria-label="優勢色階說明">
+              <span id="heatmap-scale-a" class="scale-label-a">機體 A 優勢</span>
+              <div class="heatmap-scale-gradient" aria-hidden="true"></div>
+              <span id="heatmap-scale-b" class="scale-label-b">機體 B 優勢</span>
+            </div>
+
+            <div id="heatmap-body" class="heatmap-body"></div>
+            <div id="heatmap-summary" class="heatmap-summary"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 03: Real-Time Interactive Combat Simulator -->
+      <section id="simulator" class="section-block">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <p class="section-index">03. 雙機實戰模擬演練場</p>
+              <h2 class="section-title">即時戰術交戰推演系統</h2>
+            </div>
+            <p class="section-desc">
+              以各機體真實出力、推重比、武裝射程與極限模式為運算基礎，支援「AI 自動推演」或「手動指揮作戰」，並內建 Web Audio 合成音效。
+            </p>
+          </div>
+
+          <div class="sim-shell">
+            <div class="sim-top-controls">
+              <div class="sim-unit-picker">
+                <label for="sim-select-a" class="selector-label selector-a">我方 / 左側機體 A</label>
+                <select id="sim-select-a" class="compare-select"></select>
+              </div>
+              <div class="sim-mode-center">
+                <div class="sim-control-mode" role="group" aria-label="模擬操控模式">
+                  <button type="button" class="sim-ctrl-btn is-active" data-sim-control="auto">AI 自動演練</button>
+                  <button type="button" class="sim-ctrl-btn" data-sim-control="manual">手動指揮 A 機</button>
+                </div>
+                <div class="sim-action-buttons">
+                  <button type="button" id="sim-start-btn" class="btn-primary">開始演練</button>
+                  <button type="button" id="sim-reset-btn" class="btn-outline">重置戰場</button>
+                  <button type="button" id="sim-sound-btn" class="btn-outline" aria-pressed="false">音效：關閉</button>
+                </div>
+              </div>
+              <div class="sim-unit-picker">
+                <label for="sim-select-b" class="selector-label selector-b">敵方 / 右側機體 B</label>
+                <select id="sim-select-b" class="compare-select"></select>
+              </div>
+            </div>
+
+            <!-- Live Combat Telemetry Bars -->
+            <div class="sim-hud-bars">
+              <div class="sim-hud-fighter is-a">
+                <div class="sim-hud-head">
+                  <span id="sim-hud-name-a" class="sim-hud-name">RX-78-2</span>
+                  <span id="sim-hud-hp-a" class="sim-hud-num tabular">100%</span>
+                </div>
+                <div class="sim-bar-track"><div id="sim-hp-fill-a" class="sim-bar-fill fill-a"></div></div>
+                <div class="sim-sub-bars">
+                  <span>EN <strong id="sim-en-text-a" class="tabular">100</strong></span>
+                  <span id="sim-state-a" class="sim-state-label">標準待機</span>
+                </div>
+              </div>
+
+              <div class="sim-timer-box">
+                <span class="sim-timer-label">模擬經過時間</span>
+                <span id="sim-clock" class="sim-clock tabular">00:00</span>
+                <span id="sim-range-readout" class="sim-range-readout tabular">距離 1,200 m</span>
+              </div>
+
+              <div class="sim-hud-fighter is-b">
+                <div class="sim-hud-head">
+                  <span id="sim-hud-hp-b" class="sim-hud-num tabular">100%</span>
+                  <span id="sim-hud-name-b" class="sim-hud-name">MSN-04</span>
+                </div>
+                <div class="sim-bar-track"><div id="sim-hp-fill-b" class="sim-bar-fill fill-b"></div></div>
+                <div class="sim-sub-bars">
+                  <span id="sim-state-b" class="sim-state-label">標準待機</span>
+                  <span>EN <strong id="sim-en-text-b" class="tabular">100</strong></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Interactive Arena Canvas -->
+            <div class="sim-stage-wrap">
+              <canvas id="sim-canvas" width="960" height="420" aria-label="雙機實戰模擬戰場畫布"></canvas>
+              <div id="sim-banner-overlay" class="sim-banner-overlay" hidden>
+                <p id="sim-winner-kicker" class="sim-winner-kicker"></p>
+                <h3 id="sim-winner-title" class="sim-winner-title"></h3>
+                <p id="sim-winner-stats" class="sim-winner-stats"></p>
+              </div>
+            </div>
+
+            <!-- Manual Command Deck + Live Combat Telemetry Log -->
+            <div class="sim-bottom-grid">
+              <div class="sim-command-deck">
+                <h3 class="sim-sub-heading">戰術指令台（支援手動模式即時下令）</h3>
+                <div class="sim-cmd-buttons">
+                  <button type="button" class="sim-cmd-btn" data-cmd="melee">
+                    <span class="cmd-key">1</span> 近戰格鬥突刺
+                  </button>
+                  <button type="button" class="sim-cmd-btn" data-cmd="beam">
+                    <span class="cmd-key">2</span> 主力光束射擊
+                  </button>
+                  <button type="button" class="sim-cmd-btn" data-cmd="special">
+                    <span class="cmd-key">3</span> 感應砲 / 重砲齊射
+                  </button>
+                  <button type="button" class="sim-cmd-btn" data-cmd="evade">
+                    <span class="cmd-key">Space</span> 緊急閃避推進
+                  </button>
+                  <button type="button" class="sim-cmd-btn is-overdrive" data-cmd="overdrive">
+                    <span class="cmd-key">4</span> 啟動極限覺醒模式
+                  </button>
+                </div>
+                <p id="sim-weapon-hint" class="sim-weapon-hint">
+                  提示：切換至「手動指揮 A 機」並點擊「開始演練」後，可用滑鼠按鈕或鍵盤 1 / 2 / 3 / 4 / Space 即時操作機體 A。
+                </p>
+              </div>
+
+              <div class="sim-log-panel">
+                <h3 class="sim-sub-heading">即時交戰數據紀錄</h3>
+                <ul id="sim-log-list" class="sim-log-list" aria-live="polite"></ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 04: 3-Unit Strike Team Squad Builder (LocalStorage Persisted) -->
+      <section id="squad" class="section-block section-alt">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <p class="section-index">04. 出擊小隊戰術編制</p>
+              <h2 class="section-title">三人特遣聯隊配置中心</h2>
+            </div>
+            <p class="section-desc">
+              自由編組領隊機、火力支援機與機動游擊機（總 Cost 上限 10,000 PT），自動評估小隊在各射程帶的覆蓋率與聯合作戰綜效，配置將自動保存。
+            </p>
+          </div>
+
+          <div class="squad-presets-row">
+            <span class="preset-label">快速套用經典編隊：</span>
+            <div class="preset-buttons">
+              <button type="button" class="btn-outline btn-sm" data-preset="uc-londo">隆德貝爾王牌中隊</button>
+              <button type="button" class="btn-outline btn-sm" data-preset="zeon-char">新吉翁紅彗星艦隊</button>
+              <button type="button" class="btn-outline btn-sm" data-preset="ce-archangel">大天使號自由聯軍</button>
+              <button type="button" class="btn-outline btn-sm" data-preset="au-stars">跨紀元極限開發隊</button>
+            </div>
+          </div>
+
+          <div class="squad-grid">
+            <div class="squad-slots" id="squad-slots"></div>
+            <aside class="squad-analysis" id="squad-analysis" aria-live="polite"></aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 05: Pre-Sortie Maintenance Checklist, Field Tuning & Hangar Launch -->
+      <section id="maintenance" class="section-block">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <p class="section-index">05. 出擊前整備與改裝調校</p>
+              <h2 class="section-title">整備檢查表、野戰改裝與彈射動畫</h2>
+            </div>
+            <p class="section-desc">
+              完成 6 項出廠前整備檢查並選配野戰改裝套件，即可解鎖「出擊彈射軌道動畫」，檢查進度與改裝項目皆可記憶於本地端。
+            </p>
+          </div>
+
+          <div class="maintenance-shell">
+            <div class="maintenance-checklist-panel">
+              <div class="maintenance-toolbar">
+                <div class="maintenance-select-group">
+                  <label for="maintenance-suit-select" class="selector-label">整備對象機體</label>
+                  <select id="maintenance-suit-select" class="compare-select"></select>
+                </div>
+                <div class="maintenance-toolbar-actions">
+                  <button type="button" id="maintenance-check-all" class="btn-primary">一鍵完成整備</button>
+                  <button type="button" id="maintenance-reset-btn" class="btn-outline">重設檢查表</button>
+                </div>
+              </div>
+
+              <div class="maintenance-progress-wrap">
+                <div class="maintenance-progress-head">
+                  <span class="maintenance-progress-label">整備完成度</span>
+                  <span id="maintenance-progress-text" class="maintenance-progress-text tabular">0 / 6 項已完成 (0%)</span>
+                </div>
+                <div class="maintenance-progress-track" aria-hidden="true">
+                  <div id="maintenance-progress-fill" class="maintenance-progress-fill"></div>
+                </div>
+              </div>
+
+              <div id="maintenance-checklist" class="maintenance-checklist" role="group" aria-label="機體基礎整備項目"></div>
+
+              <div class="tuning-block">
+                <h3 class="tuning-heading">野戰改裝調校模組（即時影響雙機對比與實戰數據）</h3>
+                <div id="tuning-grid" class="tuning-grid"></div>
+              </div>
+            </div>
+
+            <aside id="maintenance-report" class="maintenance-report-panel" aria-live="polite"></aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 06: Engineering Timeline -->
+      <section id="timeline" class="section-block section-alt">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <p class="section-index">06. 跨紀元技術演進史</p>
+              <h2 class="section-title">裝甲材質與動力世代里程碑</h2>
+            </div>
+            <p class="section-desc">
+              點選各時代技術節點，檢視米諾夫斯基物理學、相轉移裝甲、太陽爐至帕梅特系統對機動戰士設計哲學的徹底變革。
+            </p>
+          </div>
+
+          <div class="timeline-shell">
+            <div class="timeline-tabs" role="tablist" aria-label="技術世代切換">
+              <button type="button" class="timeline-tab is-active" data-era="0079" role="tab" aria-selected="true">
+                <span class="era-year tabular">U.C. 0079</span>
+                <span class="era-name">一年戰爭與 V 作戰</span>
+              </button>
+              <button type="button" class="timeline-tab" data-era="0087" role="tab" aria-selected="false">
+                <span class="era-year tabular">U.C. 0087</span>
+                <span class="era-name">可動骨架與可變形時代</span>
+              </button>
+              <button type="button" class="timeline-tab" data-era="0093" role="tab" aria-selected="false">
+                <span class="era-year tabular">U.C. 0093</span>
+                <span class="era-name">精神感應框架實用化</span>
+              </button>
+              <button type="button" class="timeline-tab" data-era="0096" role="tab" aria-selected="false">
+                <span class="era-year tabular">U.C. 0096–0105</span>
+                <span class="era-name">全感應框架與重力飛行</span>
+              </button>
+              <button type="button" class="timeline-tab" data-era="ce71" role="tab" aria-selected="false">
+                <span class="era-year tabular">C.E. 71–75</span>
+                <span class="era-name">反中子干擾與 VPS 裝甲</span>
+              </button>
+              <button type="button" class="timeline-tab" data-era="adfc" role="tab" aria-selected="false">
+                <span class="era-year tabular">A.D. / F.C. / C.C.</span>
+                <span class="era-name">太陽爐、格鬥與月光蝶</span>
+              </button>
+              <button type="button" class="timeline-tab" data-era="pdas" role="tab" aria-selected="false">
+                <span class="era-year tabular">P.D. / A.S.</span>
+                <span class="era-name">亞哈反應爐與帕梅特連結</span>
+              </button>
+            </div>
+
+            <article id="timeline-detail" class="timeline-detail" aria-live="polite"></article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Quiet Institutional Footer -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <span class="footer-wordmark">MS ARCHIVE</span>
+          <p class="footer-copy">全世代機動戰士精密檔案館 · 純 HTML / CSS / JavaScript 互動工程圖鑑</p>
+        </div>
+        <nav class="footer-links" aria-label="頁尾導覽">
+          <a href="#archive">機體圖鑑</a>
+          <a href="#comparator">性能對比</a>
+          <a href="#simulator">實戰模擬</a>
+          <a href="#squad">出擊編隊</a>
+          <a href="#maintenance">整備檢查</a>
+          <a href="#timeline">宇宙世紀</a>
+        </nav>
+      </div>
+    </footer>
+
+    <!-- Mobile Suit Technical Dossier Modal -->
+    <div id="suit-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <div>
+            <p id="modal-meta" class="modal-meta"></p>
+            <h3 id="modal-title" class="modal-title"></h3>
+          </div>
+          <div class="modal-header-actions">
+            <button type="button" id="modal-fav-btn" class="btn-outline btn-sm" aria-pressed="false">收藏機體</button>
+            <button type="button" id="modal-close-btn" class="modal-close" aria-label="關閉機體詳情">關閉</button>
+          </div>
+        </div>
+        <div class="modal-body">
+          <div class="modal-visual-col">
+            <div class="modal-visual-toolbar">
+              <button type="button" class="visual-tab is-active" data-modal-visual="photo">機體寫真</button>
+              <button type="button" class="visual-tab" data-modal-visual="blueprint">技術藍圖</button>
+              <button type="button" class="visual-tab" data-modal-visual="radar">射界雷達</button>
+            </div>
+            <div class="media-frame media-4x3" id="modal-media-frame">
+              <img id="modal-img" src="" alt="" referrerpolicy="no-referrer" />
+              <div id="modal-blueprint-layer" class="modal-blueprint-layer" hidden></div>
+              <div id="modal-radar-overlay" class="card-range-radar-overlay" hidden></div>
+              <div id="signature-effect" hidden></div>
+              <div class="media-fallback" hidden>
+                <span id="modal-fallback-code" class="fallback-code"></span>
+                <span class="fallback-label">技術藍圖顯示模式</span>
+              </div>
+            </div>
+
+            <div class="mode-switch-box">
+              <div class="mode-switch-head">
+                <span class="mode-label">作業出力模式切換</span>
+                <button type="button" id="modal-mode-toggle" class="btn-mode" aria-pressed="false">
+                  切換極限出力模式
+                </button>
+              </div>
+              <p id="modal-mode-desc" class="mode-desc"></p>
+            </div>
+
+            <section class="weapon-explorer" aria-label="武裝配置示意">
+              <div class="weapon-explorer-head">
+                <strong>互動武裝配置探針</strong>
+                <span>點選編號檢視射程與戰術定位</span>
+              </div>
+              <div class="weapon-explorer-grid">
+                <div id="hotspot-map"></div>
+                <div id="hotspot-detail" aria-live="polite"></div>
+              </div>
+              <div id="hotspot-list"></div>
+            </section>
+          </div>
+
+          <div class="modal-info-col">
+            <p id="modal-summary" class="modal-summary"></p>
+            <dl id="modal-specs" class="modal-spec-list"></dl>
+
+            <div class="armament-block">
+              <h4 class="armament-heading">標準固定與攜帶武裝</h4>
+              <ul id="modal-armaments" class="armament-list"></ul>
+            </div>
+
+            <div id="modal-engineering-box" class="modal-engineering-box"></div>
+
+            <div class="modal-actions">
+              <button type="button" id="modal-assign-a" class="btn-primary">設為對比 A</button>
+              <button type="button" id="modal-assign-b" class="btn-outline">設為對比 B</button>
+              <button type="button" id="modal-assign-scale" class="btn-outline">1:1 尺寸比較</button>
+              <button type="button" id="modal-assign-sim" class="btn-outline">載入實戰模擬</button>
+              <button type="button" id="modal-assign-maint" class="btn-outline">前往整備出擊</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hangar Catapult Launch Sequence Modal -->
+    <div
+      id="launch-modal"
+      class="modal-backdrop launch-modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="launch-modal-title"
+      hidden
+    >
+      <div class="launch-dialog">
+        <div class="modal-header launch-modal-header">
+          <div>
+            <p id="launch-modal-kicker" class="modal-meta"></p>
+            <h3 id="launch-modal-title" class="modal-title"></h3>
+          </div>
+          <button type="button" id="launch-modal-close-btn" class="modal-close" aria-label="關閉機庫彈射動畫">
+            關閉
+          </button>
+        </div>
+        <div class="launch-stage-wrap">
+          <canvas
+            id="launch-canvas"
+            width="960"
+            height="460"
+            aria-label="機體從格納庫彈射軌道出發模擬動畫"
+          ></canvas>
+          <div class="launch-phase-strip" aria-live="polite">
+            <span class="launch-phase-step" data-phase="1">1. 固定鎖解除 · 主反應爐點火</span>
+            <span class="launch-phase-step" data-phase="2">2. 線性彈射軌道高 G 加速</span>
+            <span class="launch-phase-step" data-phase="3">3. 氣閘門全開 · 軌道出擊升空</span>
+          </div>
+        </div>
+        <div class="launch-hud-bar">
+          <div class="launch-info-col">
+            <p id="launch-bay-meta" class="launch-bay-meta"></p>
+            <p id="launch-callout" class="launch-callout"></p>
+            <p id="launch-scene-desc" class="launch-scene-desc"></p>
+          </div>
+          <div class="launch-controls-col">
+            <button type="button" id="launch-replay-btn" class="btn-primary">重播彈射序列</button>
+            <button type="button" id="launch-close-bottom-btn" class="btn-outline">返回整備報告</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
